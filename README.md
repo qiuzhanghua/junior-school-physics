@@ -11,7 +11,8 @@ template.typ                    文档模板（自动生成，请勿手工修改
 sync-template.sh                从 typst-notes 重新生成 template.typ（bash）
 sync-template.ps1               同上（Windows PowerShell）
 template.yml 的副本见 .github/workflows/template.yml   CI 校验模板是否与源一致
-8年级第2章同步小测试.typ          正文文档
+8年级第2章同步小测试.typ          正文文档：第二章同步小测试（含参考答案）
+超声测速(声现象)·练习卷.typ       正文文档：超声测速专项 3 题（示意图用 cetz 现画）
 assets/                         插图（从原始 Word/扫描件截出的 PNG）
 build                           批量编译脚本（Linux / macOS / Git Bash）
 build.ps1                       批量编译脚本（Windows PowerShell）
@@ -71,7 +72,10 @@ typst fonts | grep -i "source han serif"     # 列出 Noto Serif CJK 亦可
 
 - [Typst](https://typst.app/) 0.15.1 实测通过
 - 思源宋体（Source Han Serif），缺失时静默回退
-- 本仓文档目前不引用任何 `@preview` 包，离线可编译
+- `@preview/cetz:0.5.2`——只有 `超声测速(声现象)·练习卷.typ` 用到，用来把时间轴示意图现画出来。
+  首次编译需联网下载到本地包缓存（macOS `~/Library/Caches/typst/packages`，
+  Linux `~/.cache/typst/packages`），之后离线可编译。
+- `8年级第2章同步小测试.typ` 不引用任何 `@preview` 包，可完全离线编译。
 
 ## 许可
 
